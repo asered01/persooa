@@ -2,20 +2,20 @@ window.KREA=function(U){var H="<dialog class=\"n5-k n9-kw\" id=\"start\" aria-la
 var D=document,S=D.getElementById('start'),q=function(s){return S.querySelector(s)},qa=function(s){return [].slice.call(S.querySelectorAll(s))},k=null,b='',A=[],P='',Z='',E=-1,X,Y2=0;
 var el=function(t,c,x){var e=D.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
 function btn(x,f){var e=el('button');e.type='button';e.setAttribute('aria-pressed','false');e.appendChild(el('b','',x[0]));if(f){e.appendChild(el('small','',x[1]));e.insertAdjacentHTML('afterbegin','<i>'+V+'</i>')}return e}
-/* wybrane odpowiedzi zamieniamy na pozycje z menu: po kolei z każdej odpowiedzi, bez powtórek, najwyżej siedem */
-/* odpowiedzi słowami wybranej branży: bank ma wniosek, a nie zakupy. br(): dane branży, dr(): wybrana odpowiedź na drugie pytanie usługi albo branży */
+
+
 function br(){return !k&&P&&P!='x'?X.b[P]:0}
 function od(i){var B=br();return B&&B[4][i]||X.o[i]}
 function dr(){return k?P!==''&&X.p[P]:b&&Z!==''&&X.b[b][8][Z]}
-/* nazwa i opis pozycji; branża bez sklepu ma własny opis */
+
 function io(i){var B=br();return B&&B[10][i]||[I[i][1],I[i][2]]}
 function poz(){var L=A.map(function(a){if(k||a>4)return X.o[a][4];var B=X.b[P]||X.b.shop,t=X.d[P&&P!='x'&&!B[2]?1:0][a];return B[1][a].slice(0,A.length>1?2:3).concat([t])}),R=[],i,j;
   for(i=0;i<4;i++)for(j=0;j<L.length;j++)if(L[j][i]!==undefined&&R.indexOf(L[j][i])<0)R.push(L[j][i]);R=R.slice(0,6);var m=function(i){return I[i][0]};
-  /* drugie pytanie dokłada pozycję tylko do planu: kto szuka ludzi albo obsługi, planu nie dostaje */
+  
   var d=dr();if(d&&d[2]>=0&&R.some(m)&&R.indexOf(d[2])<0)R.push(d[2]);return R.filter(m).concat(R.filter(function(i){return !m(i)}))}
-/* dokąd prowadzą wybrane odpowiedzi: bez powtórek, pierwsze są cele, potem drugie pytanie */
+
 function cel7(){var r=[],d=function(x){if(x&&r.indexOf(x)<0)r.push(x)};A.forEach(function(a){d(X.o[a][7])});if(k&&P!==''&&A.length)d(X.p[P][3]);return r}
-/* na telefonie najpierw drugie pytanie, dopiero potem plan */
+
 function py2(){return (b?Z:P)===''&&!q('.n9-kp').hidden&&!Y2}
 function rys(){var R=poz(),M=R.filter(function(i){return I[i][0]}),o=od(A.length?A[0]:0),l=X.o[A.length?A[0]:0],g=q('.n9-kg'),T=g.querySelectorAll('p'),a0=A[0],pic=!k&&P&&P!='x'&&a0<4?(a0==1?P+1:a0==3?P+2:X.b[P][a0?6:5]):br()&&(a0==5||a0==6)?X.b[P][6]:A.length?l[6]:X.e;
   var N=!!M.length,W=cel7();if(N)W.sort(function(a,b){return (G[a][3]==2)-(G[b][3]==2)});var c0=W[0]&&G[W[0]];S.classList.toggle('roz',!N&&!!c0&&!!c0[3]);
@@ -25,14 +25,14 @@ function rys(){var R=poz(),M=R.filter(function(i){return I[i][0]}),o=od(A.length
   var u=q('.n9-kb ul'),old=qa('.n9-kb li').map(function(e){return +e.dataset.i});u.innerHTML='';R.forEach(function(i){var e=el('li',old.indexOf(i)<0?'nw':'');e.dataset.i=i;e.innerHTML=V;var x=io(i),z=el('span','',x[0]);if(x[1])z.appendChild(el('small','',x[1]));e.appendChild(z);u.appendChild(e)});
   q('.n9-kb').hidden=!R.length;q('.n9-kb h4 span').textContent=N?'Twój plan':'Co to obejmuje';q('.n9-kb b').hidden=!N;q('.n9-kb b').textContent=M.length;
   var c=C[!A.length?'wdr':k||l[5]?l[5]:P&&P!='x'?X.b[P][3]:'wdr'],w=q('.n9-kc');w.innerHTML='';if(c[0]){m=el('img');m.src=c[0].replace('@U@',U);m.alt='';w.appendChild(m)}var p=el('p');p.appendChild(el('b','',c[1]+' '));p.appendChild(D.createTextNode(c[2]));p.appendChild(el('small','',c[3]));w.appendChild(p);
-  /* przycisk prowadzi tam, gdzie wybór: do planu, do specjalistów, do migracji albo do zakresu w centrum */
+  
   var a=q('.n9-kx .btn'),z=q('.n9-k3'),y=q('.n9-kr'),d=N?c0:G[W[1]],s=q('.n9-ks'),n=M.length;
   a.hidden=!N&&!c0;if(!a.hidden){a.firstChild.textContent=N?'Otwórz plan ('+n+')':c0[0];a.href=U+(N?'wdrozenia/#plan':c0[1])}
   z.hidden=!d||!A.length;if(!z.hidden){z.textContent=d[0];z.href=U+d[1]}
   y.textContent=!N&&W[0]=='lud'?'Poproś o profil':'Umów rozmowę';y.dataset.topic=!N&&c0?c0[2]:k?X.t:b?X.b[b][7]:'Od czego zacząć';
   s.hidden=!R.length;s.firstChild.textContent=py2()?'Dalej: jeszcze jedno pytanie':N?'Twój plan: '+n+(n==1?' pozycja':n%10>1&&n%10<5?' pozycje':' pozycji'):'Zobacz podpowiedź';
   nota()}
-/* zdanie pod drugim pytaniem: kto szuka ludzi, czyta o ludziach */
+
 function nota(){var x=dr();q('.n9-kp p').textContent=x?k&&E>=0&&X.o[E][7]=='lud'&&x[4]||x[1]:''}
 function wyb(i,on){var n=A.indexOf(i);if(n>=0&&!on)A.splice(n,1);else if(n<0)A.push(i);A.sort();E=A.indexOf(i)>=0?i:A.length?A[A.length-1]:-1;qa('.n9-kq button').forEach(function(e,j){e.setAttribute('aria-pressed',A.indexOf(j)>=0)});rys()}
 function dru(v){if(b)Z=v;else{P=v;if(!k){qa('.n9-kq button').forEach(function(z,i){z.querySelector('b').textContent=od(i)[0];z.querySelector('small').textContent=od(i)[1]});pyt()}}qa('.n9-kp button').forEach(function(e){e.setAttribute('aria-pressed',e.dataset.v===v)});rys();if(A.length&&matchMedia('(max-width:760px)').matches)dalej()}
@@ -42,17 +42,17 @@ function uloz(nk,nb){k=nk;b=nb;X=K[k];A=[];P=b;Z='';E=-1;Y2=0;q('h2').textConten
   var h=q('.n9-kp');h.querySelector('legend').textContent=b?X.s:X.r;g=h.querySelector('div');g.innerHTML='';var L=k||b?(k?X.p:X.b[b][8]).map(function(p,i){return [p[0],''+i]}):Object.keys(X.b).map(function(c){return [X.b[c][0],c]}).concat([['Inna','x']]);
   L.forEach(function(x){var e=btn(x);e.dataset.v=x[1];e.onclick=function(){dru(x[1])};g.appendChild(e)});
   pyt();rys()}
-/* pytania: w branży najpierw jej własne */
+
 function pyt(){var B=br();q('.n9-kf').innerHTML='';(B?B[9].concat(X.f.slice(0,1)):X.f).forEach(function(f){var d=el('details');d.appendChild(el('summary','',f[0]));d.appendChild(el('p','',f[1]));q('.n9-kf').appendChild(d)})}
 q('.n9-kj button').onclick=function(){uloz('','');S.scrollTop=0;q('.n9-k1').scrollTop=0;q('.n9-kq button').focus()};
 S.otw=function(nk,a,nb){if(!K[nk])nk='';if(!X||nk!==k||nb!==b)uloz(nk,nb);if(a!==''&&a!=null)wyb(+a,1)};
 q('.n9-ks').onclick=function(){var z=py2();Y2=1;q(z?'.n9-kp':'.n9-k2').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});rys()};
-/* przejście na tę samą stronę: zamykamy okno i pokazujemy właściwe miejsce */
+
 function zamk(e){if(e.currentTarget.pathname==location.pathname)S.close()}q('.n9-k3').onclick=zamk;
 q('.n9-kx .btn').onclick=function(e){if(!/#plan$/.test(this.href)){zamk(e);return}try{var n='persooa-plan',a=JSON.parse(localStorage.getItem(n)||'[]');poz().forEach(function(i){var s=I[i][0];if(s&&a.indexOf(s)<0)a.push(s)});localStorage.setItem(n,JSON.stringify(a))}catch(x){}
   if(/\/wdrozenia\/(index\.html)?$/.test(location.pathname)){e.preventDefault();location.hash='plan';location.reload()}};
-/* formularz dostaje całe zestawienie, więc rozmowę zaczynamy od konkretów */
+
 q('.n9-kr').addEventListener('click',function(){var F=D.getElementById('kf'),R=poz();if(!F||!A.length)return;F.o.value='Na czym nam zależy: '+A.map(function(a){return od(a)[0]}).join(', ')+'\n'+(b?'Branża: '+X.b[b][0]+'\n'+(Z!==''?X.s+' '+X.b[b][8][Z][0]+'\n':''):P!==''?X.r+' '+(k?X.p[P][0]:P=='x'?'Inna':X.b[P][0])+'\n':'')+(R.some(function(i){return I[i][0]})?'\nNa początek:\n':'\nCo to obejmuje:\n')+R.map(function(i){return '- '+io(i)[0]}).join('\n')+'\n\n'});
-/* na telefonie pasek „Twój plan” znika, gdy plan jest już na ekranie */
+
 if(window.IntersectionObserver)new IntersectionObserver(function(e){q('.n9-ks').classList.toggle('wid',e[0].isIntersecting)},{root:S,rootMargin:'0px 0px -90px 0px'}).observe(q('.n9-k2'));
 };
